@@ -1,6 +1,5 @@
 // src/ast.rs
 
-#[allow(dead_code)]
 #[derive(Debug, Clone, PartialEq)]
 pub enum Type {
     Int,
@@ -8,26 +7,7 @@ pub enum Type {
     Str,
     Bool,
     Void,
-}
-
-#[derive(Debug, Clone, PartialEq)]
-pub enum Expression {
-    Number(f32),
-    StringLiteral(String),
-    Variable(String),
-    Input(Box<Expression>),
-    
-    Add(Box<Expression>, Box<Expression>),
-    Sub(Box<Expression>, Box<Expression>),
-    Mul(Box<Expression>, Box<Expression>),
-    Div(Box<Expression>, Box<Expression>),
-    Equals(Box<Expression>, Box<Expression>),
-    LessThan(Box<Expression>, Box<Expression>),
-
-    FunctionCall {
-        name: String,
-        args: Vec<Expression>,
-    },
+    Tensor,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -55,14 +35,42 @@ pub enum Statement {
     },
     Return(Expression),
 
-    // GUI STATEMENTS
-    GuiWindow { title: Expression, width: Expression, height: Expression },
+    // GUI Commands
+    GuiWindow {
+        title: Expression,
+        width: Expression,
+        height: Expression,
+    },
     GuiText(Expression),
-    GuiButton { label: Expression, callback: String },
+    GuiButton {
+        label: Expression,
+        callback: String,
+    },
 
-    // WEB STATEMENTS
+    // Web Commands
     WebTitle(Expression),
     WebText(Expression),
-    WebButton { label: Expression, callback: String },
+    WebButton {
+        label: Expression,
+        callback: String,
+    },
     WebServe(Expression),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Expression {
+    Number(f64),
+    StringLiteral(String),
+    Variable(String),
+    FunctionCall {
+        name: String,
+        args: Vec<Expression>,
+    },
+    Input(Box<Expression>),
+    Add(Box<Expression>, Box<Expression>),
+    Sub(Box<Expression>, Box<Expression>),
+    Mul(Box<Expression>, Box<Expression>),
+    Div(Box<Expression>, Box<Expression>),
+    Equals(Box<Expression>, Box<Expression>),
+    LessThan(Box<Expression>, Box<Expression>),
 }

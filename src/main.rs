@@ -54,7 +54,7 @@ fn main() {
     let args: Vec<String> = env::args().collect();
 
     if args.len() < 2 {
-        println!("⚡ AXIOM LANGUAGE ENGINE (v0.6 Production Ready) ⚡");
+        println!("⚡ AXIOM LANGUAGE ENGINE (v0.7 Tensor Alpha) ⚡");
         println!("Penggunaan:");
         println!("  axiom run <file.ax>        (Jalan dengan Auto Hot-Reload aktif!)");
         process::exit(1);

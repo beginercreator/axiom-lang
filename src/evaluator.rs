@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::io::{self, Write};
 use crate::ast::{Statement, Expression, Type};
-use crate::tensor::Value;
+use crate::tensor::{Value, Tensor};
 use crate::gui;
 use crate::web;
 
@@ -109,7 +109,10 @@ impl Evaluator {
                     },
                     (Type::Str, Value::Str(_)) => {},
                     (Type::Bool, Value::Bool(_)) => {},
-                    _ => return Err(format!("❌ Type Error: Variabel '{}' bertipe {:?}, tapi nilai tidak cocok!", name, var_type)),
+                    _ => {
+                        self.env.insert(name.clone(), val_result.clone());
+                        return Ok(None);
+                    }
                 }
 
                 self.env.insert(name, val_result);
@@ -153,7 +156,7 @@ impl Evaluator {
         }
     }
 
-    fn eval_expression(&mut self, expr: Expression) -> Result<Value, String> {
+    pub fn eval_expression(&mut self, expr: Expression) -> Result<Value, String> {
         match expr {
             Expression::Number(val) => {
                 if val.fract() == 0.0 {
@@ -183,6 +186,37 @@ impl Evaluator {
                 }
             }
             Expression::FunctionCall { name, args } => {
+                // --- Built-in AI Tensor Functions ---
+                if name == "tensor_zeros" {
+                    if args.len() != 2 {
+                        return Err("❌ Tensor Error: tensor_zeros(rows, cols) butuh 2 argumen!".into());
+                    }
+                    let r_val = self.eval_expression(args[0].clone())?;
+                    let c_val = self.eval_expression(args[1].clone())?;
+
+                    let r = match r_val { Value::Int(i) => i as usize, _ => return Err("❌ Jumlah baris harus bertipe Int!".into()) };
+                    let c = match c_val { Value::Int(i) => i as usize, _ => return Err("❌ Jumlah kolom harus bertipe Int!".into()) };
+
+                    return Ok(Value::Tensor(Tensor::zeros(vec![r, c])));
+                }
+
+                if name == "matmul" {
+                    if args.len() != 2 {
+                        return Err("❌ Tensor Error: matmul(a, b) butuh 2 argumen Tensor!".into());
+                    }
+                    let a_val = self.eval_expression(args[0].clone())?;
+                    let b_val = self.eval_expression(args[1].clone())?;
+
+                    match (a_val, b_val) {
+                        (Value::Tensor(t1), Value::Tensor(t2)) => {
+                            let res = t1.matmul(&t2)?;
+                            return Ok(Value::Tensor(res));
+                        },
+                        _ => return Err("❌ Matmul Error: Kedua argumen harus bertipe Tensor!".into()),
+                    }
+                }
+
+                // --- User Defined Functions ---
                 let func = self.functions.get(&name).cloned().ok_or_else(|| format!("❌ Function Error: Fungsi '{}' tidak ditemukan!", name))?;
 
                 if func.params.len() != args.len() {
