@@ -1,0 +1,26 @@
+// 1. Variabel Int & Float biasa (Tanpa Tensor!)
+Int x = 20
+Int y = 5
+Float pi = 3.14
+
+// 2. Operasi pada variabel yang sama / berbeda (* dan /)
+Int hasil_kali = x * y
+Float hasil_bagi = x / 4
+
+print("Hasil Perkalian (20 * 5): " + hasil_kali)
+print("Hasil Pembagian (20 / 4): " + hasil_bagi)
+
+// 3. Gabungan matematika pada variabel berbeda
+Float hitung_kompleks = (x * pi) / y
+print("Kalkulasi Kompleks: " + hitung_kompleks)
+
+// 4. Panggil Web App v0.6
+fn Void handle_calc() {
+    print("Tombol Hitung di Web dipencet!")
+}
+
+web_title("⚡ Axiom v0.6 Standard Math Engine")
+web_text("Matematika di Axiom sekarang murni menggunakan Int & Float tanpa Tensor!")
+web_button("Hitung Data", handle_calc)
+
+web_serve(8080)

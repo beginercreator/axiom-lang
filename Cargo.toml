@@ -1,0 +1,16 @@
+[package]
+name = "axiom-lang"
+version = "0.6.0"
+edition = "2021"
+authors = ["Darren"]
+description = "A fast, lightweight programming language built with Rust featuring native web engine & live hot-reload."
+
+[dependencies]
+eframe = "0.26.2"
+actix-web = "4.4"
+tokio = { version = "1.30", features = ["full"] }
+notify = "6.1"
+
+[[bin]]
+name = "axiom"
+path = "src/main.rs"
